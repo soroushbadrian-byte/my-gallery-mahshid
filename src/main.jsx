@@ -8,7 +8,7 @@ import "bootstrap/dist/css/bootstrap.rtl.min.css";
 import "./index.css";
 
 createRoot(document.getElementById('root')).render(
-<BrowserRouter basename="/my-gallery-mahshid">
-  <App />
-</BrowserRouter>
+  <StrictMode>
+    <App />
+  </StrictMode>
 )
