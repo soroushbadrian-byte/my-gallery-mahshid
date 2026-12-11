@@ -1,8 +1,50 @@
 [
-  "https://picsum.photos/id/1011/600/400",
-  "https://picsum.photos/id/1025/600/400",
-  "https://picsum.photos/id/1035/600/400",
-  "https://picsum.photos/id/1043/600/400",
-  "https://picsum.photos/id/1050/600/400",
-  "https://picsum.photos/id/1062/600/400"
+  {
+    "id": 1,
+    "image": "https://picsum.photos/id/1011/600/400",
+    "category": "Outdoor Lifestyle",
+    "title": "A Quiet Escape",
+    "details": "On the water · A moment in the mountains",
+    "alt": "A woman kayaking on a calm mountain lake"
+  },
+  {
+    "id": 2,
+    "image": "https://picsum.photos/id/1025/600/400",
+    "category": "Pet Photography",
+    "title": "A Quiet Companion",
+    "details": "Pet portrait · A cozy forest-side session",
+    "alt": "A pug wrapped in a blanket on a forest floor"
+  },
+  {
+    "id": 3,
+    "image": "https://picsum.photos/id/1035/600/400",
+    "category": "Travel Photography",
+    "title": "Into the Wild",
+    "details": "Mountain landscape · A quiet moment outdoors",
+    "alt": "A traveler standing beneath a mountain waterfall"
+  },
+  {
+    "id": 4,
+    "image": "https://picsum.photos/id/1043/600/400",
+    "category": "Landscape Photography",
+    "title": "Still Waters",
+    "details": "Forest and cliffs · A peaceful mountain view",
+    "alt": "A stream beneath cliffs and pine trees"
+  },
+  {
+    "id": 5,
+    "image": "https://picsum.photos/id/1050/600/400",
+    "category": "Coastal Photography",
+    "title": "Edge of the Coast",
+    "details": "Rocky shoreline · Shaped by the sea",
+    "alt": "Blue water moving around a rugged rocky coastline"
+  },
+  {
+    "id": 6,
+    "image": "https://picsum.photos/id/1062/600/400",
+    "category": "Pet Photography",
+    "title": "Small and Sleepy",
+    "details": "Pet portrait · Soft, cozy lighting",
+    "alt": "A small dog resting under a blanket in soft light"
+  }
 ]

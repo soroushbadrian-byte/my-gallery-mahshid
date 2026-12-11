@@ -18,7 +18,7 @@
 
   --bs-body-bg: var(--bg);
   --bs-body-color: var(--text);
-  --bs-body-font-family: "Vazirmatn", system-ui, sans-serif;
+  --bs-body-font-family: Inter, "Segoe UI", Arial, sans-serif;
   --bs-border-color: var(--border);
 }
 
@@ -27,11 +27,10 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(900px 500px at 90% -5%, rgba(224, 164, 88, .08), transparent 60%),
-    var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(900px 500px at 90% -5%, rgba(224, 164, 88, .08), transparent 60%);
   color: var(--text);
-  font-family: "Vazirmatn", system-ui, sans-serif;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
   line-height: 1.9;
   overflow-x: hidden;
 }
@@ -176,43 +175,6 @@ a {
   color: var(--muted);
 }
 
-/* =========================================================
-   هیرو
-   ========================================================= */
-   .sochal
-   {
-    display: flex;
-    justify-content: space-around;
-    align-items: end;
-   }
-.footer-grid h6 {
-  color: var(--accent);
-  font-size: 1.15rem;
-  /* قبلاً .85rem */
-  font-weight: 800;
-  margin-bottom: 18px;
-  margin-right: 60px;
-}
-
-.footer-grid p {
-  color: #fff;
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.footer-grid p.text-muted {
-  color: #e2e2e8 !important;
-  /* آدرس: روشن‌تر از muted معمولی */
-  font-weight: 500;
-}
-
-.footer-cta .outline {
-  color: rgba(240, 176, 96, .15);
-  /* داخل حروف کمی رنگ دارد */
-  -webkit-text-stroke: 3px var(--accent);
-}
-
 .hero {
   position: relative;
   min-height: 100svh;
@@ -341,12 +303,13 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 40px 20px 16px;
+  padding: 72px 20px 16px;
   background: linear-gradient(to top, rgba(0, 0, 0, .75), transparent);
-  opacity: 0;
-  transform: translateY(12px);
+  opacity: 1;
+  transform: none;
   transition: all .4s;
   font-size: .9rem;
+  pointer-events: none;
 }
 
 .shot:hover figcaption {
@@ -356,6 +319,29 @@ a {
 
 .shot figcaption b {
   color: var(--accent);
+}
+
+.shot-info {
+  display: grid;
+  gap: 2px;
+}
+
+.shot-info span {
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.shot-info strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.shot-info small {
+  color: rgba(255, 255, 255, .78);
+  font-size: .75rem;
 }
 
 /* ---------- گالری ---------- */
@@ -443,20 +429,34 @@ a {
 }
 
 .lb-prev {
-  right: 20px;
-  top: 50%;
-}
-
-.lb-next {
   left: 20px;
   top: 50%;
 }
 
-.lb-count {
+.lb-next {
+  right: 20px;
+  top: 50%;
+}
+
+.lb-caption {
   position: absolute;
   bottom: 20px;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+}
+
+.lb-caption strong {
+  color: var(--text);
+}
+
+.lb-caption > span {
   color: var(--muted);
-  font-size: .9rem;
+  font-size: .85rem;
+}
+
+.lb-count {
+  position: static;
 }
 
 /* ---------- درباره من ---------- */
@@ -637,6 +637,17 @@ footer::before {
 
 .footer-grid h6 {
   color: var(--accent);
+  font-size: .95rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.footer-grid p {
+  margin-bottom: 6px;
+}
+
+.footer-grid h6 {
+  color: var(--accent);
   font-size: .85rem;
   margin-bottom: 14px;
 }
@@ -713,7 +724,7 @@ footer a.social:hover {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 10px 14px 10px 10px;
+  padding: 10px;
   padding-inline-start: 28px;
   background: rgba(23, 23, 26, .55);
   backdrop-filter: blur(18px) saturate(160%);
@@ -992,4 +1003,18 @@ main:has(.hero) {
 
 .phone-link:hover {
   color: var(--accent);
+}
+
+@media (max-width: 575px) {
+  .shot figcaption {
+    padding: 56px 14px 12px;
+  }
+
+  .shot-info small {
+    font-size: .68rem;
+  }
+
+  .lb-caption {
+    max-width: calc(100% - 120px);
+  }
 }

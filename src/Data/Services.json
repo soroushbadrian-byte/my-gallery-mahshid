@@ -1,39 +1,39 @@
 [
   {
     "id": 1,
-    "title": "عکاسی پرتره",
-    "price": "از ۱,۵۰۰,۰۰۰ تومان",
-    "desc": "عکاسی در استودیو یا فضای باز"
+    "title": "Portrait Photography",
+    "price": "From 1,500,000 Toman",
+    "desc": "Studio or outdoor sessions, tailored to your style."
   },
   {
     "id": 2,
-    "title": "عکاسی عروسی",
-    "price": "از ۸,۰۰۰,۰۰۰ تومان",
-    "desc": "پوشش کامل مراسم"
+    "title": "Wedding Photography",
+    "price": "From 8,000,000 Toman",
+    "desc": "Thoughtful coverage of your day, from candid moments to portraits."
   },
   {
     "id": 3,
-    "title": "عکاسی محصول",
-    "price": "از ۲,۰۰۰,۰۰۰ تومان",
-    "desc": "مناسب فروشگاه‌های آنلاین"
+    "title": "Product Photography",
+    "price": "From 2,000,000 Toman",
+    "desc": "Polished images for online shops, catalogs, and campaigns."
   },
   {
     "id": 4,
-    "title": "عکاسی خانوادگی",
-    "price": "از ۲,۵۰۰,۰۰۰ تومان",
-    "desc": "ثبت لحظه‌های خاطره‌انگیز"
+    "title": "Family Photography",
+    "price": "From 2,500,000 Toman",
+    "desc": "Relaxed sessions that capture genuine family moments."
   },
   {
     "id": 5,
-    "title": "عکاسی تبلیغاتی",
-    "price": "از ۴,۰۰۰,۰۰۰ تومان",
-    "desc": "برای برندها و کسب‌وکارها"
+    "title": "Commercial Photography",
+    "price": "From 4,000,000 Toman",
+    "desc": "Creative imagery for brands, products, and businesses."
   }
   ,
   {
     "id": 6,
-    "title": "عکاسی حیوانات",
-    "price": "از ۴,۰۰۰,۰۰۰ تومان",
-    "desc": "برای برندها و کسب‌وکارها"
+    "title": "Pet Photography",
+    "price": "From 4,000,000 Toman",
+    "desc": "Natural, personality-filled portraits of your beloved pets."
   }
 ]

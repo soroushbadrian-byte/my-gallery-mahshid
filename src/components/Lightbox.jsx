@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { fa } from "../utils/fa";
 
 export default function Lightbox({ images, index, onClose, onChange }) {
   const next = () => onChange((index + 1) % images.length);
@@ -8,8 +7,8 @@ export default function Lightbox({ images, index, onClose, onChange }) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") next();
-      if (e.key === "ArrowRight") prev();
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
     };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -21,15 +20,19 @@ export default function Lightbox({ images, index, onClose, onChange }) {
 
   return (
     <div className="lightbox" onClick={onClose}>
-      <button className="lb-btn lb-close" onClick={onClose} aria-label="بستن">✕</button>
-      <button className="lb-btn lb-prev" onClick={(e) => { e.stopPropagation(); prev(); }} aria-label="قبلی">›</button>
-      <button className="lb-btn lb-next" onClick={(e) => { e.stopPropagation(); next(); }} aria-label="بعدی">‹</button>
+      <button className="lb-btn lb-close" onClick={onClose} aria-label="Close image viewer">✕</button>
+      <button className="lb-btn lb-prev" onClick={(e) => { e.stopPropagation(); prev(); }} aria-label="Previous image">‹</button>
+      <button className="lb-btn lb-next" onClick={(e) => { e.stopPropagation(); next(); }} aria-label="Next image">›</button>
       <img
-        src={images[index].replace("600/400", "1400/900")}
-        alt=""
+        src={images[index].image.replace("600/400", "1400/900")}
+        alt={images[index].alt}
         onClick={(e) => e.stopPropagation()}
       />
-      <span className="lb-count">{fa(index + 1)} / {fa(images.length)}</span>
+      <div className="lb-caption">
+        <strong>{images[index].title}</strong>
+        <span>{images[index].category} · {images[index].details}</span>
+        <span className="lb-count">{String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>
+      </div>
     </div>
   );
 }

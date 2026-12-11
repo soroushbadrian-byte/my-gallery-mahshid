@@ -3,10 +3,10 @@ import { NavLink, Link } from "react-router-dom";
 import { FaInstagram, FaTelegram, FaWhatsapp } from "react-icons/fa";
 
 const links = [
-  { to: "/", label: "خانه"},
-  { to: "/about", label: "درباره من"},
-  { to: "/gallery", label: "نمونه کارها"},
-  { to: "/services", label: "خدمات"},
+  { to: "/", label: "Home", num: "01" },
+  { to: "/about", label: "About", num: "02" },
+  { to: "/gallery", label: "Gallery", num: "03" },
+  { to: "/services", label: "Services", num: "04" },
 ];
 
 export default function AppNavbar() {
@@ -20,7 +20,6 @@ export default function AppNavbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // قفل کردن اسکرول صفحه وقتی منوی موبایل باز است
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -38,7 +37,7 @@ export default function AppNavbar() {
       <header className={`nav-wrap ${scrolled ? "is-scrolled" : ""}`}>
         <nav className="nav-pill">
           <Link to="/" className="nav-logo" onClick={() => setOpen(false)}>
-            استودیو<span className="dot">.</span>
+            Studio<span className="dot">.</span>
           </Link>
 
           <ul className="nav-links">
@@ -53,13 +52,13 @@ export default function AppNavbar() {
           </ul>
 
           <button className="nav-cta" onClick={goToContact}>
-            رزرو وقت
+            Book a Session
           </button>
 
           <button
             className={`burger ${open ? "is-open" : ""}`}
             onClick={() => setOpen(!open)}
-            aria-label="منو"
+            aria-label="Toggle menu"
             aria-expanded={open}
           >
             <span></span>
@@ -68,7 +67,6 @@ export default function AppNavbar() {
         </nav>
       </header>
 
-      {/* منوی تمام‌صفحه موبایل */}
       <div className={`mobile-menu ${open ? "is-open" : ""}`}>
         <ul>
           {links.map((l, i) => (
@@ -85,9 +83,9 @@ export default function AppNavbar() {
           ))}
         </ul>
         <div className="mobile-social">
-          <a href="https://instagram.com/your_id" aria-label="اینستاگرام"><FaInstagram /></a>
-          <a href="https://wa.me/989120000000" aria-label="واتساپ"><FaWhatsapp /></a>
-          <a href="https://t.me/your_id" aria-label="تلگرام"><FaTelegram /></a>
+          <a href="https://instagram.com/your_id" aria-label="Instagram"><FaInstagram /></a>
+          <a href="https://wa.me/989120000000" aria-label="WhatsApp"><FaWhatsapp /></a>
+          <a href="https://t.me/your_id" aria-label="Telegram"><FaTelegram /></a>
         </div>
       </div>
     </>
