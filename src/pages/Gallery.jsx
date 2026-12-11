@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Container } from "react-bootstrap";
-import works from "../data/works.json";
+import works from "../Data/Works.json";
 import Reveal from "../components/Reveal";
 import Lightbox from "../components/Lightbox";
 import { fa } from "../utils/fa";

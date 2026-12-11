@@ -1,5 +1,5 @@
 import { Container } from "react-bootstrap";
-import services from "../data/services.json";
+import services from "../Data/Services.json";
 import Reveal from "../components/Reveal";
 import { fa } from "../utils/fa";
 

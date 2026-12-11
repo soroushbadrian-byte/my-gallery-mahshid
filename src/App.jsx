@@ -1,14 +1,14 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
-import ScrollToTop from "./components/ScrollTotop";
+import ScrollToTop from "./components/ScrollToTop";
 import About from "./pages/About";
 import Gallery from "./pages/Gallery";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ScrollToTop />
       <Navbar />
       <main>
@@ -20,6 +20,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
