@@ -11,12 +11,37 @@ export default function Home() {
         <Container className="hero-inner">
           <p className="eyebrow">Professional Photography</p>
           <h1>
-            Making moments <br />
-            <span className="outline">last</span> forever<span className="dot">.</span>
+            Every frame
+            tells a <span className="dot">story.</span>
           </h1>
-          <p className="lead">
-            Portrait, wedding, and product photography with an artistic eye and a focus on genuine moments.
-          </p>
+          <div className="hero-services">
+            <div className="hero-service">
+              <h3>Photography Services:</h3>
+              <p className="lead">
+                Portrait
+                <br />
+                Commercial
+                <br />
+                Product
+                <br />
+                Wedding / Engagement
+                <br />
+                Event
+                <br />
+                Album design
+              </p>
+            </div>
+            <div className="hero-service">
+              <h3>Videography Services:</h3>
+              <p className="lead">
+                Commercial
+                <br />
+                Event
+                <br />
+                Social Media Content Creation
+              </p>
+            </div>
+          </div>
           <div className="hero-actions">
             <Link to="/gallery" className="btn-accent">Explore the Gallery</Link>
             <Link to="/services" className="btn-ghost">Services &amp; Pricing</Link>
@@ -30,7 +55,7 @@ export default function Home() {
         </Container>
       </section>
 
-    
+
 
       <section className="section">
         <Container>

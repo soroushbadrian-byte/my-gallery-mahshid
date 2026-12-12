@@ -222,6 +222,28 @@ a {
   margin-bottom: 2rem;
 }
 
+.hero-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 56px;
+  margin-bottom: 2rem;
+}
+
+.hero-service {
+  flex: 1 1 240px;
+}
+
+.hero-service h3 {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  margin-bottom: 8px;
+}
+
+.hero-service .lead {
+  max-width: none;
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

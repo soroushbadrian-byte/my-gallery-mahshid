@@ -37,7 +37,7 @@ export default function AppNavbar() {
       <header className={`nav-wrap ${scrolled ? "is-scrolled" : ""}`}>
         <nav className="nav-pill">
           <Link to="/" className="nav-logo" onClick={() => setOpen(false)}>
-            Studio<span className="dot">.</span>
+           Mahshid Studio<span className="dot">.</span>
           </Link>
 
           <ul className="nav-links">
