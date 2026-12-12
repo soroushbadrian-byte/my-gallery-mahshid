@@ -9,7 +9,7 @@ export default function About() {
         <Col xs={12} lg={5}>
           <Reveal>
             <div className="about-photo">
-              <img src={`${import.meta.env.BASE_URL}mahsid.JPG`} alt="Photographer at work" />
+              <img src={`${import.meta.env.BASE_URL}mahsid.webp`} alt="Photographer at work" />
             </div>
           </Reveal>
         </Col>
