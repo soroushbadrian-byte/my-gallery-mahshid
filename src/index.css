@@ -648,6 +648,7 @@ footer::before {
   font-size: clamp(2rem, 7vw, 4.8rem);
   line-height: 1.25;
   margin-bottom: 56px;
+  overflow-wrap: anywhere;
 }
 
 .footer-cta .outline {
@@ -711,6 +712,7 @@ footer a.social:hover {
   position: relative;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 64px;
@@ -965,6 +967,7 @@ footer a.social:hover {
 
 .mobile-social {
   display: flex;
+  justify-content: center;
   gap: 14px;
   margin-top: 40px;
   font-size: 1.4rem;
@@ -1003,6 +1006,79 @@ footer a.social:hover {
 
   .mobile-menu {
     display: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .nav-pill {
+    position: relative;
+    justify-content: flex-end;
+    min-height: 66px;
+    padding: 8px 10px;
+  }
+
+  .is-scrolled .nav-pill {
+    padding-block: 8px;
+  }
+
+  .nav-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: clamp(1.05rem, 4vw, 1.35rem);
+  }
+
+  .mobile-menu {
+    align-items: center;
+  }
+
+  .mobile-menu ul {
+    width: min(100%, 520px);
+  }
+
+  .mobile-menu li a {
+    justify-content: center;
+  }
+
+  .mobile-social {
+    width: min(100%, 520px);
+  }
+}
+
+@media (max-width: 767px) {
+  footer {
+    margin-top: 48px;
+    padding: 72px 0 24px;
+  }
+
+  .footer-cta {
+    margin-bottom: 36px;
+    text-align: center;
+  }
+
+  .footer-grid {
+    text-align: center;
+    row-gap: 32px !important;
+  }
+
+  .footer-grid h6 {
+    margin-bottom: 10px;
+  }
+
+  .phone-link {
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+  }
+
+  .socials {
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
   }
 }
 
