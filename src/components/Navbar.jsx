@@ -85,7 +85,7 @@ export default function AppNavbar() {
         <div className="mobile-social">
           <a href="https://www.instagram.com/mahbdr.photo?jplx=aDZqY3A4MWt4M2U1" target="_blank" rel="noreferrer" aria-label="Instagram"><FaInstagram /></a>
           <a href="https://wa.me/989361270638" target="_blank" rel="noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
-          <a href="https://t.me/@mahbdr" target="_blank" rel="noreferrer" aria-label="Telegram"><FaTelegram /></a>
+          <a href="https://t.me/mahbdr" target="_blank" rel="noreferrer" aria-label="Telegram"><FaTelegram /></a>
         </div>
       </div>
     </>

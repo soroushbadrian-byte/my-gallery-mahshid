@@ -50,11 +50,6 @@ export default function Home() {
             <Link to="/services" className="btn-ghost">Services &amp; Pricing</Link>
           </div>
 
-          <div className="hero-stats">
-            <div><strong>8+</strong><span>Years of experience</span></div>
-            <div><strong>350+</strong><span>Projects completed</span></div>
-            <div><strong>120+</strong><span>Happy clients</span></div>
-          </div>
         </Container>
       </section>
 

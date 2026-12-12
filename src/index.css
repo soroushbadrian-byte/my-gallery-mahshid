@@ -248,6 +248,7 @@ a {
 
 .hero-actions {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 14px;
 }
@@ -630,7 +631,6 @@ footer {
   border-top: 1px solid var(--border);
   overflow: hidden;
 }
-
 footer::before {
   content: "";
   position: absolute;

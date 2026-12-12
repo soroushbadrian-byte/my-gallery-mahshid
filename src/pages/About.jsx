@@ -2,8 +2,6 @@ import { Container, Row, Col } from "react-bootstrap";
 import works from "../Data/Works.json";
 import Reveal from "../components/Reveal";
 
-const gear = ["Canon R5", "Sony A7 IV", "85mm Lens", "35mm Lens", "Studio Lighting", "Lightroom"];
-
 export default function About() {
   return (
     <Container className="page">
@@ -11,7 +9,7 @@ export default function About() {
         <Col xs={12} lg={5}>
           <Reveal>
             <div className="about-photo">
-              <img src="https://picsum.photos/id/64/700/860" alt="Photographer at work" />
+              <img src={`${import.meta.env.BASE_URL}mahsid.JPG`} alt="Photographer at work" />
             </div>
           </Reveal>
         </Col>
@@ -27,15 +25,6 @@ export default function About() {
               From portraits to celebrations, my approach is relaxed, thoughtful, and focused on what makes each story unique.
             </p>
 
-            <div className="about-stats">
-              <div><strong>8+</strong><span>Years of experience</span></div>
-              <div><strong>350+</strong><span>Projects</span></div>
-              <div><strong>12</strong><span>Awards &amp; exhibitions</span></div>
-            </div>
-
-            <div className="tags">
-              {gear.map((g) => <span key={g}>{g}</span>)}
-            </div>
           </Reveal>
         </Col>
       </Row>
