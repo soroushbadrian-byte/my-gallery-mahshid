@@ -7,7 +7,10 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-bg" />
+        <div
+          className="hero-bg"
+          style={{ "--hero-image": `url("${import.meta.env.BASE_URL}IMG_5477.jpeg")` }}
+        />
         <Container className="hero-inner">
           <p className="eyebrow">Professional Photography</p>
           <h1>
