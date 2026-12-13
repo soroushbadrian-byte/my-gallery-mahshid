@@ -1,58 +1,47 @@
-import { useState } from "react";
 import { Container } from "react-bootstrap";
-import works from "../Data/Works.json";
+import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
-import Lightbox from "../components/Lightbox";
 
 export default function Gallery() {
-  const [active, setActive] = useState(null);
-
   return (
     <Container className="page">
       <Reveal className="page-head">
         <p className="eyebrow">03 — Gallery</p>
         <h2 className="section-title">Selected Work<span className="dot">.</span></h2>
-        <p>Explore portraits, celebrations, and stories told through the lens.</p>
+        <p>Explore product photography, portraits, and fashion stories.</p>
       </Reveal>
 
-      <div className="masonry">
-        {works.map((work, i) => (
-          <Reveal key={work.id} delay={(i % 3) * 0.1}>
-            <figure
-              className="shot"
-              onClick={() => setActive(i)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  setActive(i);
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`View ${work.title}`}
-            >
-              <img src={work.image} alt={work.alt} loading="lazy" />
-              <figcaption>
-                <div className="shot-info">
-                  <span>{work.category}</span>
-                  <strong>{work.title}</strong>
-                  <small>{work.details}</small>
-                </div>
-                <b>{String(i + 1).padStart(2, "0")}</b>
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
-      </div>
+      <div className="work-category-grid">
+        <Reveal>
+          <Link className="work-category-card" to="/gallery/product-commercial">
+            <img
+              src={`${import.meta.env.BASE_URL}cosmetics%DB%B1/DSC_7016.webp`}
+              alt="Cosmetics product photography"
+              loading="lazy"
+            />
+            <span className="work-category-overlay">
+              <span className="eyebrow">01 — Product Photography</span>
+              <strong>Product &amp; Commercial</strong>
+              <span>Cosmetics · Fashion &amp; Accessories · Food &amp; Beverage</span>
+            </span>
+          </Link>
+        </Reveal>
 
-      {active !== null && (
-        <Lightbox
-          images={works}
-          index={active}
-          onClose={() => setActive(null)}
-          onChange={setActive}
-        />
-      )}
+        <Reveal delay={0.12}>
+          <Link className="work-category-card" to="/gallery/portrait-fashion">
+            <img
+              src={`${import.meta.env.BASE_URL}IMG_5477.jpeg`}
+              alt="Portrait photography by Mahshid Studio"
+              loading="lazy"
+            />
+            <span className="work-category-overlay">
+              <span className="eyebrow">02 — Portrait Photography</span>
+              <strong>Portrait &amp; Fashion</strong>
+              <span>Portraits and fashion stories</span>
+            </span>
+          </Link>
+        </Reveal>
+      </div>
     </Container>
   );
 }

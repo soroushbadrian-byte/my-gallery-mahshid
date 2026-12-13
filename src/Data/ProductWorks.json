@@ -1,0 +1,70 @@
+[
+  {
+    "id": "cosmetics",
+    "title": "Cosmetics",
+    "folder": "cosmetics۱",
+    "images": [
+      "DSC_7016.webp",
+      "DSC_7022.webp",
+      "DSC_7030.webp",
+      "DSC_7039.webp",
+      "DSC_7043.webp",
+      "DSC_7047.webp",
+      "DSC_7054.webp",
+      "DSC_7532.webp",
+      "DSC_7625.webp",
+      "DSC_7709.webp",
+      "DSC_7735.webp",
+      "DSC_7917.webp",
+      "DSC_7965.webp",
+      "IMG_20260729_000632_311.webp",
+      "IMG_20260729_000639_954.webp"
+    ]
+  },
+  {
+    "id": "fashion-accessories",
+    "title": "Fashion & Accessories",
+    "folder": "Accessories۱",
+    "images": [
+      "DSC_7129.webp",
+      "DSC_7136.webp",
+      "DSC_7140.webp",
+      "DSC_7147.webp",
+      "DSC_7148.webp",
+      "DSC_7156.webp",
+      "DSC_7159.webp",
+      "DSC_7165.webp",
+      "DSC_7169.webp",
+      "DSC_7280.webp",
+      "DSC_7575.webp",
+      "DSC_7860.webp"
+    ]
+  },
+  {
+    "id": "food-beverage",
+    "title": "Food & Beverage",
+    "folder": "Food  & Beverage۱",
+    "images": [
+      "1771351835404-01.webp",
+      "DSC_7355-01.webp",
+      "DSC_7363-01.webp",
+      "DSC_7374-01.webp",
+      "DSC_7389-01.webp",
+      "DSC_7418-01.webp",
+      "DSC_7438-01.webp",
+      "DSC_7451-01.webp",
+      "DSC_7454-01.webp",
+      "DSC_7466.webp",
+      "DSC_7468-01.webp",
+      "DSC_7470-01.webp",
+      "DSC_7476-01.webp",
+      "DSC_7486-01.webp",
+      "DSC_7490-01.webp",
+      "DSC_7533.webp",
+      "DSC_7571.webp",
+      "DSC_7785.webp",
+      "DSC_7842.webp",
+      "DSC_7857.webp"
+    ]
+  }
+]
