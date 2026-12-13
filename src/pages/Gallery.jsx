@@ -8,7 +8,6 @@ export default function Gallery() {
       <Reveal className="page-head">
         <p className="eyebrow">03 — Gallery</p>
         <h2 className="section-title">Selected Work<span className="dot">.</span></h2>
-        <p>Explore product photography, portraits, and fashion stories.</p>
       </Reveal>
 
       <div className="work-category-grid">
