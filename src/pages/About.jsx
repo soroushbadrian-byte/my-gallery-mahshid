@@ -1,6 +1,8 @@
 import { Container, Row, Col } from "react-bootstrap";
-import works from "../Data/Works.json";
+import { Link } from "react-router-dom";
+import categories from "../Data/ProductWorks.json";
 import Reveal from "../components/Reveal";
+import { productImageUrl } from "../utils/productImages";
 
 export default function About() {
   return (
@@ -31,19 +33,39 @@ export default function About() {
 
       <div className="mt-5 pt-5">
         <Reveal>
-          <p className="eyebrow">Selected work</p>
+          <p className="eyebrow">Selected Work</p>
+          <h2 className="section-title">A Few Recent Projects<span className="dot">.</span></h2>
         </Reveal>
         <Row className="g-3 mt-1">
-          {works.slice(0, 4).map((work, i) => (
-            <Col xs={6} md={3} key={work.id}>
+          {categories.map((category, i) => (
+            <Col xs={12} sm={6} lg={4} key={category.id}>
               <Reveal delay={i * 0.08}>
-                <figure className="shot" style={{ aspectRatio: "1 / 1" }}>
-                  <img src={work.image} alt={work.alt} loading="lazy" />
-                </figure>
+                <Link
+                  className="about-work-link"
+                  to="/gallery/product-commercial"
+                  aria-label={`View ${category.title} photography`}
+                >
+                  <figure className="shot about-work-shot">
+                    <img
+                      src={productImageUrl(category.folder, category.images[0])}
+                      alt={`${category.title} photography sample`}
+                      loading="lazy"
+                    />
+                    <figcaption>
+                      <div className="shot-info">
+                        <span>Product &amp; Commercial</span>
+                        <strong>{category.title}</strong>
+                      </div>
+                    </figcaption>
+                  </figure>
+                </Link>
               </Reveal>
             </Col>
           ))}
         </Row>
+        <Reveal className="text-center mt-4">
+          <Link to="/gallery" className="btn-ghost">Explore all work →</Link>
+        </Reveal>
       </div>
     </Container>
   );

@@ -1,7 +1,8 @@
 import { Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import works from "../Data/Works.json";
+import categories from "../Data/ProductWorks.json";
 import Reveal from "../components/Reveal";
+import { productImageUrl } from "../utils/productImages";
 
 export default function Home() {
   return (
@@ -62,22 +63,36 @@ export default function Home() {
             <h2 className="section-title">Selected Work</h2>
           </Reveal>
 
-          <div className="featured-grid mt-5">
-            {works.slice(0, 3).map((work, i) => (
-              <Reveal key={work.id} delay={i * 0.12}>
-                <figure className="shot h-100">
-                  <img src={work.image} alt={work.alt} loading="lazy" />
-                  <figcaption>
-                    <div className="shot-info">
-                      <span>{work.category}</span>
-                      <strong>{work.title}</strong>
-                      <small>{work.details}</small>
-                    </div>
-                    <b>{String(i + 1).padStart(2, "0")}</b>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
+          <div className="work-category-grid mt-5">
+            <Reveal>
+              <Link className="work-category-card" to="/gallery/product-commercial">
+                <img
+                  src={productImageUrl(categories[0].folder, categories[0].images[0])}
+                  alt="Cosmetics product photography"
+                  loading="lazy"
+                />
+                <span className="work-category-overlay">
+                  <span className="eyebrow">01 — Product Photography</span>
+                  <strong>Product &amp; Commercial</strong>
+                  <span>Cosmetics · Fashion &amp; Accessories · Food &amp; Beverage</span>
+                </span>
+              </Link>
+            </Reveal>
+
+            <Reveal delay={0.12}>
+              <Link className="work-category-card" to="/gallery/portrait-fashion">
+                <img
+                  src={`${import.meta.env.BASE_URL}IMG_5477.jpeg`}
+                  alt="Portrait photography by Mahshid Studio"
+                  loading="lazy"
+                />
+                <span className="work-category-overlay">
+                  <span className="eyebrow">02 — Portrait Photography</span>
+                  <strong>Portrait &amp; Fashion</strong>
+                  <span>Portraits and fashion stories</span>
+                </span>
+              </Link>
+            </Reveal>
           </div>
 
           <Reveal className="text-center mt-5">

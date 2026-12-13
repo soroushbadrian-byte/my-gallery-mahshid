@@ -4,16 +4,14 @@ import { Link } from "react-router-dom";
 import categories from "../Data/ProductWorks.json";
 import Lightbox from "../components/Lightbox";
 import Reveal from "../components/Reveal";
-
-const imageUrl = (folder, filename) =>
-  `${import.meta.env.BASE_URL}${encodeURIComponent(folder)}/${encodeURIComponent(filename)}`;
+import { productImageUrl } from "../utils/productImages";
 
 export default function ProductCommercial() {
   const [activeImage, setActiveImage] = useState(null);
 
   const activeCategory = activeImage === null ? null : categories[activeImage.categoryIndex];
   const lightboxImages = activeCategory?.images.map((filename, index) => ({
-    image: imageUrl(activeCategory.folder, filename),
+    image: productImageUrl(activeCategory.folder, filename),
     alt: `${activeCategory.title} photography, image ${index + 1}`,
     title: activeCategory.title,
     category: "Product & Commercial",
@@ -53,7 +51,7 @@ export default function ProductCommercial() {
                   aria-label={`View ${category.title} image ${imageIndex + 1}`}
                 >
                   <img
-                    src={imageUrl(category.folder, filename)}
+                    src={productImageUrl(category.folder, filename)}
                     alt={`${category.title} photography, image ${imageIndex + 1}`}
                     loading="lazy"
                   />

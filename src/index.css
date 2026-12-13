@@ -1202,6 +1202,26 @@ main:has(.hero) {
   outline-offset: 4px;
 }
 
+.about-work-link {
+  display: block;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.about-work-shot {
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+}
+
+.about-work-shot img {
+  aspect-ratio: 4 / 3;
+}
+
+.about-work-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .product-shot img {
   aspect-ratio: 4 / 3;
 }
