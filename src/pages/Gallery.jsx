@@ -1,6 +1,8 @@
 import { Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
+import portraitCollection from "../Data/PortraitFashion.json";
+import { publicImageUrl } from "../utils/productImages";
 
 export default function Gallery() {
   return (
@@ -29,7 +31,7 @@ export default function Gallery() {
         <Reveal delay={0.12}>
           <Link className="work-category-card" to="/gallery/portrait-fashion">
             <img
-              src={`${import.meta.env.BASE_URL}IMG_5477.jpeg`}
+              src={publicImageUrl(portraitCollection.folder, portraitCollection.images[0])}
               alt="Portrait photography by Mahshid Studio"
               loading="lazy"
             />

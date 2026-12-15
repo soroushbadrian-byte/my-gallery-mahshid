@@ -274,8 +274,6 @@ a {
   font-size: .85rem;
 }
 
-
-
 /* ---------- بخش‌های Home ---------- */
 .section {
   padding: 100px 0;
@@ -1197,6 +1195,7 @@ main:has(.hero) {
 }
 
 .product-shot:focus-visible,
+.portrait-shot:focus-visible,
 .work-category-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -1226,41 +1225,28 @@ main:has(.hero) {
   aspect-ratio: 4 / 3;
 }
 
-.portrait-coming-soon {
-  position: relative;
-  height: clamp(320px, 58vw, 640px);
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--surface);
+.portrait-gallery-grid {
+  columns: 1;
+  column-gap: 16px;
 }
 
-.portrait-coming-soon::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, .78), rgba(0, 0, 0, .12));
-  content: "";
+.portrait-gallery-grid > .reveal {
+  break-inside: avoid;
+  margin-bottom: 16px;
 }
 
-.portrait-coming-soon-overlay {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  max-width: 580px;
-  padding: clamp(24px, 6vw, 72px);
+.portrait-shot {
+  cursor: zoom-in;
 }
 
-.portrait-coming-soon-overlay h2 {
-  margin-bottom: 8px;
-  font-size: clamp(2rem, 6vw, 4rem);
+.portrait-shot img {
+  height: auto;
+  object-fit: contain;
+  transition: filter .5s;
 }
 
-.portrait-coming-soon-overlay > p:last-child {
-  margin-bottom: 0;
-  color: rgba(255, 255, 255, .82);
+.portrait-shot:hover img {
+  transform: none;
 }
 
 @media (min-width: 576px) {
@@ -1277,6 +1263,18 @@ main:has(.hero) {
 
   .product-gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 576px) {
+  .portrait-gallery-grid {
+    columns: 2;
+  }
+}
+
+@media (min-width: 992px) {
+  .portrait-gallery-grid {
+    columns: 3;
   }
 }
 
