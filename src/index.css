@@ -548,76 +548,329 @@ a {
   border-top: 1px solid var(--border);
 }
 
-.service-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 8px 22px;
-  align-items: center;
-  padding: 32px 12px;
+.service-accordion {
   border-bottom: 1px solid var(--border);
-  transition: background .4s, padding .4s var(--ease);
 }
 
-.service-row:hover {
+.service-accordion-heading {
+  margin: 0;
+}
+
+.service-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 30px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background .3s, padding .3s var(--ease);
+}
+
+.service-toggle:hover,
+.service-accordion.is-open .service-toggle {
   background: linear-gradient(to left, rgba(224, 164, 88, .08), transparent);
-  padding-inline-start: 28px;
+  padding-inline-start: 24px;
+}
+
+.service-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .s-num {
-  font-size: .95rem;
+  flex: 0 0 34px;
   color: var(--accent);
+  font-size: .95rem;
 }
 
-.s-info h3 {
+.service-title-group {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+
+.service-title {
   font-size: clamp(1.4rem, 3.5vw, 2.1rem);
-  margin: 0;
+  font-weight: 800;
+  line-height: 1.35;
   transition: color .3s;
 }
 
-.service-row:hover .s-info h3 {
+.service-toggle:hover .service-title,
+.service-accordion.is-open .service-title {
   color: var(--accent);
 }
 
-.s-info p {
-  margin: 4px 0 0;
+.service-subtitle {
   color: var(--muted);
-  font-size: .95rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: right;
+  margin: 0 0 16px;
 }
 
-.s-price {
-  grid-column: 2;
+.service-toggle-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.service-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .45s var(--ease), opacity .3s ease;
+}
+
+.service-accordion.is-open .service-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.service-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 16px 30px 68px;
+  transform: translateY(-10px);
+  transition: transform .45s var(--ease);
+}
+
+.service-accordion.is-open .service-panel-inner {
+  transform: translateY(0);
+}
+
+.service-price-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.service-price-row,
+.album-type,
+.package-card {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.service-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.service-price-row strong {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.package-card {
+  text-align: right;
+}
+
+.package-card h4 {
+  color: var(--accent);
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.package-card p {
+  margin-bottom: 10px;
+}
+
+.package-card ul {
+  margin: 0;
+  padding-right: 20px;
+  color: var(--muted);
+}
+
+.service-notes {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-right: 2px solid var(--accent);
+  color: var(--muted);
+  text-align: right;
+}
+
+.service-notes p {
+  margin: 0;
+}
+
+.service-notes p + p {
+  margin-top: 6px;
+}
+
+.album-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.album-type {
+  display: grid;
+  gap: 4px;
+}
+
+.album-type strong {
+  color: var(--accent);
+}
+
+.album-type span {
+  color: var(--muted);
+  text-align: right;
+}
+
+.album-prices {
+  margin-top: 20px;
+}
+
+.service-order-button {
+  display: flex;
+  width: fit-content;
+  margin: 22px auto 0;
+}
+
+.order-modal .modal-content {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.order-modal .modal-header {
+  position: relative;
+  justify-content: center;
+  border-bottom-color: var(--border);
+}
+
+.order-modal .modal-title {
+  text-align: center;
+}
+
+.order-modal .btn-close {
+  position: absolute;
+  inset-inline-end: 16px;
+  filter: invert(1);
+}
+
+.order-modal .modal-body {
+  padding: 24px;
+  text-align: center;
+}
+
+.order-service-name {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.order-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--text);
   font-weight: 700;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
 }
 
-.service-row .btn-accent {
-  grid-column: 2;
-  justify-self: start;
-  margin-top: 10px;
+.order-phone svg {
+  color: var(--accent);
 }
 
-@media (min-width: 768px) {
-  .service-row {
-    grid-template-columns: 70px 1fr auto auto;
-    gap: 30px;
-    padding: 36px 16px;
+.order-socials {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.order-social {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 1.2rem;
+  transition: color .2s, background .2s, border-color .2s, transform .2s;
+}
+
+.order-social:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #111;
+}
+
+@media (max-width: 767px) {
+  .service-toggle {
+    gap: 12px;
+    padding: 24px 8px;
   }
 
-  .s-price {
-    grid-column: auto;
-    font-size: 1.1rem;
+  .service-panel {
+    padding: 0;
   }
 
-  .service-row .btn-accent {
-    grid-column: auto;
-    margin: 0;
+  .service-panel-inner {
+    padding: 0 8px 24px;
+  }
+
+  .service-price-list,
+  .package-grid,
+  .album-type-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-price-row {
+    padding: 15px 16px;
+  }
+
+  .service-title {
+    font-size: clamp(1.25rem, 6vw, 1.7rem);
+  }
+
+  .s-num {
+    flex-basis: 28px;
+  }
+
+  .service-toggle-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
   }
 }
 
-.note {
-  color: var(--muted);
-  font-size: .85rem;
-  margin-top: 24px;
+@media (prefers-reduced-motion: reduce) {
+  .service-panel,
+  .service-panel-inner,
+  .service-toggle,
+  .order-social {
+    transition-duration: .01ms;
+  }
 }
 
 /* ---------- فوتر ---------- */

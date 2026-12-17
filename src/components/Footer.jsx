@@ -1,5 +1,6 @@
 import { Container, Row, Col } from "react-bootstrap";
-import { FaInstagram, FaWhatsapp, FaTelegram, FaPhone } from "react-icons/fa";
+import { FaPhone } from "react-icons/fa";
+import { contactPhone, socialLinks } from "../Data/contact";
 
 export default function Footer() {
   return (
@@ -14,15 +15,17 @@ export default function Footer() {
             <h6>Bookings &amp; enquiries</h6>
             <p>
               <FaPhone className="me-2" style={{ color: "var(--accent)" }} />
-              <a href="tel:+989361270638" className="phone-link">+98 936 127 0638</a>
+              <a href={contactPhone.href} className="phone-link">{contactPhone.label}</a>
             </p>
           </Col>
           <Col xs={12} md={7}>
             <h6>Follow along</h6>
             <div className="socials">
-              <a className="social" href="https://www.instagram.com/mahbdr.photo?jplx=aDZqY3A4MWt4M2U1" target="_blank" rel="noreferrer" aria-label="Instagram"><FaInstagram /></a>
-              <a className="social" href="https://wa.me/989361270638" target="_blank" rel="noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
-              <a className="social" href="https://t.me/mahbdr" target="_blank" rel="noreferrer" aria-label="Telegram"><FaTelegram /></a>
+              {socialLinks.map(({ name, href, Icon }) => (
+                <a className="social" href={href} target="_blank" rel="noreferrer" aria-label={name} key={name}>
+                  <Icon />
+                </a>
+              ))}
             </div>
           </Col>
         </Row>
