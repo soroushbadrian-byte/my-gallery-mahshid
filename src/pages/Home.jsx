@@ -1,5 +1,6 @@
 import { Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import albumCollection from "../Data/Album.json";
 import categories from "../Data/ProductWorks.json";
 import portraitCollection from "../Data/PortraitFashion.json";
 import Reveal from "../components/Reveal";
@@ -91,6 +92,21 @@ export default function Home() {
                   <span className="eyebrow">02 — Portrait Photography</span>
                   <strong>Portrait &amp; Fashion</strong>
                   <span>Portraits and fashion stories</span>
+                </span>
+              </Link>
+            </Reveal>
+
+            <Reveal delay={0.24}>
+              <Link className="work-category-card" to="/gallery/album">
+                <img
+                  src={publicImageUrl(albumCollection.folder, albumCollection.cover)}
+                  alt="Album design and photography by Mahshid Studio"
+                  loading="lazy"
+                />
+                <span className="work-category-overlay">
+                  <span className="eyebrow">03 — Album Photography</span>
+                  <strong>Album</strong>
+                  <span>Album design · Formalite photography</span>
                 </span>
               </Link>
             </Reveal>
