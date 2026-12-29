@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap");
+
 :root {
   --bg: #0e0e10;
   --surface: #1a1a1f;
@@ -483,6 +485,51 @@ a {
 }
 
 /* ---------- درباره من ---------- */
+.about-copy {
+  max-width: 680px;
+  margin-top: 28px;
+  color: var(--muted);
+  font-family: "Vazirmatn", "Tahoma", "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  font-weight: 400;
+  line-height: 2.05;
+  text-align: right;
+}
+
+.about-copy p {
+  margin: 0 0 12px;
+}
+
+.about-copy strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.about-copy .about-quote {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 22px;
+  padding: 14px 18px 14px 42px;
+  border-right: 2px solid var(--accent);
+  color: var(--text);
+  font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.about-copy .about-quote::before {
+  content: "“";
+  position: absolute;
+  right: 14px;
+  top: -8px;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  opacity: .85;
+}
+
 .about-photo {
   position: relative;
 }

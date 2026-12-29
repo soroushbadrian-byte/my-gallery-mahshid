@@ -20,12 +20,18 @@ export default function About() {
           <Reveal delay={0.1}>
             <p className="eyebrow">02 — About</p>
             <h2 className="section-title">Behind the Lens<span className="dot">.</span></h2>
-            <p>
-              I’m a photographer with over 8 years of experience, drawn to honest stories and the feeling behind each moment.
-            </p>
-            <p className="text-muted">
-              From portraits to celebrations, my approach is relaxed, thoughtful, and focused on what makes each story unique.
-            </p>
+            <div className="about-copy" dir="rtl" lang="fa">
+              <p>
+                من مهشید بدریان هستم؛ عکاس و فیلم‌بردار.
+              </p>
+              <p>
+                نگاه من به عکاسی، فراتر از ثبت یک تصویر است؛ تلاشی برای روایت جزئیات، نمایش زیبایی‌ها و خلق تصاویری ماندگار.
+              </p>
+              <p>
+                در زمینه عکاسی پرتره، محصول و تبلیغاتی فعالیت می‌کنم و تلاش دارم با تلفیق خلاقیت، دقت و نگاه هنری، تصاویری خلق کنم که علاوه بر زیبایی، هویت و مفهوم داشته باشند.
+              </p>
+              <p className="about-quote">هر تصویر فرصتی است برای روایت یک نگاه متفاوت.</p>
+            </div>
 
           </Reveal>
         </Col>
